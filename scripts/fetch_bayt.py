@@ -9,13 +9,15 @@ import json
 import re
 import sys
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta
 from html.parser import HTMLParser
 from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo("America/Toronto")
 OUT = "data/bayt_today.json"
-PAGES = ["https://www.bayt.ca/", "https://www.bayt.ca/calendar"]
+URL = "https://www.bayt.ca/"
+# Section headings on the bayt.ca home page -> keys in the JSON file.
+SECTIONS = {"today's calendar": "today", "friday night": "friday_night", "shabbos day": "shabbos_day"}
 HEADERS = {
     "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"),
@@ -26,9 +28,9 @@ HEADERS = {
 # Only prayer items are kept. Each label is rebuilt from these words only,
 # so no names or other free text from the site can end up in the file.
 PRAYER = ["Shacharis", "Mincha", "Maariv", "Kabbalas Shabbos", "Kabbalat Shabbat",
-          "Candle Lighting", "Havdala", "Havdalah", "Selichos", "Plag"]
-QUALIFIERS = ["Bais Midrash", "Beis Medrash", "Young Adults", "Vasikin", "Neitz",
-              "Teen", "Youth", "Main Shul", "Early", "Late"]
+          "Candle Lighting", "Havdala", "Havdalah", "Selichos", "Minyan"]
+QUALIFIERS = ["Bais Midrash", "Beis Medrash", "Young Adults and Families", "Young Adults", "Vasikin", "Neitz",
+              "Teen", "Youth", "Main", "Early", "Late"]
 
 DATE_RE = re.compile(r"^(Sun|Mon|Tue|Wed|Thu|Fri|Sat)[a-z]*,?\s+([A-Z][a-z]+)\s+(\d{1,2}),?\s+(\d{4})")
 TIME_RE = re.compile(r"\b(\d{1,2}:\d{2}\s*(?:am|pm|AM|PM)?)")
@@ -74,25 +76,36 @@ def clean_label(text):
     if not found:
         return None
     quals = [q for q in QUALIFIERS if q.lower() in text.lower()]
+    quals = [q for q in quals if not any(q != o and q.lower() in o.lower() for o in quals)]
+    found = ["Havdala" if f == "Havdalah" else "Kabbalas Shabbos" if f == "Kabbalat Shabbat" else f
+             for f in found]
+    found = list(dict.fromkeys(found))
+    if len(found) > 1 and "Minyan" in found:
+        found.remove("Minyan")
     label = "/".join(dict.fromkeys(found))
+    if label == "Minyan":
+        return f"{' '.join(quals)} Minyan" if quals else None
     return f"{label} ({', '.join(quals)})" if quals else label
 
 
-def parse_days(lines):
-    """Split page text into {iso_date: [{"label","time"}]} using date headings."""
-    days, cur, pending = {}, None, None
+def parse_sections(lines):
+    """Split the home page text into its sections and keep prayer items only."""
+    out, cur, pending, date_shown = {}, None, None, None
     for line in lines:
-        m = DATE_RE.match(line)
-        if m:
-            try:
-                d = datetime.strptime(f"{m.group(2)} {m.group(3)} {m.group(4)}", "%B %d %Y")
-                cur = d.date().isoformat()
-                days.setdefault(cur, [])
-            except ValueError:
-                pass
-            pending = None
+        key = SECTIONS.get(line.lower().strip(" :"))
+        if key:
+            cur, pending = key, None
+            out.setdefault(cur, [])
             continue
         if cur is None:
+            continue
+        m = DATE_RE.match(line)
+        if m and cur == "today" and not out[cur]:
+            try:
+                date_shown = datetime.strptime(
+                    f"{m.group(2)} {m.group(3)} {m.group(4)}", "%B %d %Y").date().isoformat()
+            except ValueError:
+                pass
             continue
         t = TIME_RE.search(line)
         text = TIME_RE.sub("", line).strip(" :-–·")
@@ -105,28 +118,25 @@ def parse_days(lines):
             continue
         pending = None
         if label:
-            item = {"label": label, "time": t.group(1).replace(" ", "").lower()}
-            if item not in days[cur]:
-                days[cur].append(item)
-    return {k: v for k, v in days.items() if v}
+            out[cur].append({"label": label, "time": t.group(1).replace(" ", "").lower()})
+    return out, date_shown
 
 
 def main():
     now = datetime.now(TZ)
-    result = {"fetched_at": now.isoformat(timespec="seconds"),
-              "today": now.date().isoformat(), "attempts": [], "days": {}}
-    for url in PAGES:
-        try:
-            status, html = fetch(url)
-            p = Text()
-            p.feed(html)
-            days = parse_days(p.lines())
-            result["attempts"].append({"url": url, "status": status, "days_found": sorted(days)})
-            for k, v in days.items():
-                result["days"].setdefault(k, v)
-        except Exception as e:  # record the failure; the brief reports it
-            result["attempts"].append({"url": url, "error": f"{type(e).__name__}: {e}"[:200]})
-    result["ok"] = result["today"] in result["days"]
+    today = now.date()
+    sat = today + timedelta(days=(5 - today.weekday()) % 7)
+    result = {"fetched_at": now.isoformat(timespec="seconds"), "today": today.isoformat(),
+              "shabbos_date": sat.isoformat(), "source": URL}
+    try:
+        status, html = fetch(URL)
+        p = Text()
+        p.feed(html)
+        sections, shown = parse_sections(p.lines())
+        result.update({"status": status, "today_date_shown": shown, **sections})
+        result["ok"] = shown == today.isoformat() and bool(sections.get("today"))
+    except Exception as e:  # record the failure; the brief reports it
+        result.update({"ok": False, "error": f"{type(e).__name__}: {e}"[:200]})
     with open(OUT, "w") as f:
         json.dump(result, f, indent=2, ensure_ascii=False)
         f.write("\n")

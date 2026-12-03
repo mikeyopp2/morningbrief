@@ -17,7 +17,7 @@ TZ = ZoneInfo("America/Toronto")
 OUT = "data/bayt_today.json"
 URL = "https://www.bayt.ca/"
 # Section headings on the bayt.ca home page -> keys in the JSON file.
-SECTIONS = {"today's calendar": "today", "friday night": "friday_night", "shabbos day": "shabbos_day"}
+SECTIONS = {"today's calendar": "today_times", "today’s calendar": "today_times", "friday night": "friday_night", "shabbos day": "shabbos_day"}
 HEADERS = {
     "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"),
@@ -32,7 +32,7 @@ PRAYER = ["Shacharis", "Mincha", "Maariv", "Kabbalas Shabbos", "Kabbalat Shabbat
 QUALIFIERS = ["Bais Midrash", "Beis Medrash", "Young Adults and Families", "Young Adults", "Vasikin", "Neitz",
               "Teen", "Youth", "Main", "Early", "Late"]
 
-DATE_RE = re.compile(r"^(Sun|Mon|Tue|Wed|Thu|Fri|Sat)[a-z]*,?\s+([A-Z][a-z]+)\s+(\d{1,2}),?\s+(\d{4})")
+DATE_RE = re.compile(r"\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat)[a-z]*,?\s+([A-Z][a-z]+)\s+(\d{1,2}),?\s+(\d{4})")
 TIME_RE = re.compile(r"\b(\d{1,2}:\d{2}\s*(?:am|pm|AM|PM)?)")
 
 
@@ -71,7 +71,13 @@ def fetch(url):
         return r.status, r.read().decode("utf-8", "replace")
 
 
+# zmanim and other non-minyan items that happen to contain a prayer word
+EXCLUDE = ["gedola", "ketana", "plag", "earliest", "latest", "zman", "shiur", "class"]
+
+
 def clean_label(text):
+    if any(x in text.lower() for x in EXCLUDE):
+        return None
     found = [p for p in PRAYER if p.lower() in text.lower()]
     if not found:
         return None
@@ -97,15 +103,15 @@ def parse_sections(lines):
             cur, pending = key, None
             out.setdefault(cur, [])
             continue
-        if cur is None:
-            continue
-        m = DATE_RE.match(line)
-        if m and cur == "today" and not out[cur]:
+        m = DATE_RE.search(line)
+        if m and date_shown is None:
             try:
                 date_shown = datetime.strptime(
                     f"{m.group(2)} {m.group(3)} {m.group(4)}", "%B %d %Y").date().isoformat()
             except ValueError:
                 pass
+            continue
+        if cur is None:
             continue
         t = TIME_RE.search(line)
         text = TIME_RE.sub("", line).strip(" :-–·")
@@ -134,7 +140,7 @@ def main():
         p.feed(html)
         sections, shown = parse_sections(p.lines())
         result.update({"status": status, "today_date_shown": shown, **sections})
-        result["ok"] = shown == today.isoformat() and bool(sections.get("today"))
+        result["ok"] = shown == today.isoformat() and bool(sections.get("today_times"))
     except Exception as e:  # record the failure; the brief reports it
         result.update({"ok": False, "error": f"{type(e).__name__}: {e}"[:200]})
     with open(OUT, "w") as f:

@@ -1,0 +1,43 @@
+name: BAYT times
+
+on:
+  schedule:
+    # ~4:40am and ~5:20am Toronto (EST). GitHub can start scheduled runs late,
+    # so there are two tries before the 5:56am brief.
+    - cron: "40 9 * * 0-5"
+    - cron: "20 10 * * 0-5"
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/fetch_bayt.py"
+      - ".github/workflows/bayt-times.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bayt-times
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch BAYT times
+        run: python3 scripts/fetch_bayt.py
+      - name: Commit if changed
+        run: |
+          git config user.name "bayt-times bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/bayt_today.json
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git commit -m "BAYT times $(TZ=America/Toronto date +%F)"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1

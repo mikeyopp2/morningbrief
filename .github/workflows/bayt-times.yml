@@ -1,4 +1,4 @@
-name: BAYT times
+name: BAYT times and scores
 
 on:
   schedule:
@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "scripts/fetch_bayt.py"
+      - "scripts/**"
       - ".github/workflows/bayt-times.yml"
 
 permissions:
@@ -29,13 +29,15 @@ jobs:
           python-version: "3.12"
       - name: Fetch BAYT times
         run: python3 scripts/fetch_bayt.py
+      - name: Fetch last night's scores
+        run: python3 scripts/fetch_scores.py
       - name: Commit if changed
         run: |
           git config user.name "bayt-times bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/bayt_today.json
+          git add data/bayt_today.json data/scores.json
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
-          git commit -m "BAYT times $(TZ=America/Toronto date +%F)"
+          git commit -m "BAYT times and scores $(TZ=America/Toronto date +%F)"
           for i in 1 2 3; do
             git pull --rebase origin main && git push origin HEAD:main && exit 0
             sleep 10

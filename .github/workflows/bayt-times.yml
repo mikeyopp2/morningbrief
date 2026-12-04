@@ -2,8 +2,12 @@ name: BAYT times and scores
 
 on:
   schedule:
-    # ~4:40am and ~5:20am Toronto (EST). GitHub can start scheduled runs late,
-    # so there are two tries before the 5:56am brief.
+    # Cron times are UTC. GitHub can start scheduled runs late or skip them
+    # (it skipped both on Dec 4, 2026), so there are three tries before the
+    # 5:56am brief: ~4:05, ~4:40 and ~5:20am Toronto in winter (EST), an hour
+    # later in summer (EDT). The brief task also starts this job itself
+    # (workflow_dispatch) when the data files are not dated today.
+    - cron: "5 9 * * 0-5"
     - cron: "40 9 * * 0-5"
     - cron: "20 10 * * 0-5"
   workflow_dispatch:

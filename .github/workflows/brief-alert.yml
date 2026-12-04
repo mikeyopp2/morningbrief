@@ -28,5 +28,6 @@ jobs:
             -H "Title: Morning brief ready" \
             -H "Click: https://mikeyopp2.github.io/morningbrief/" \
             -H "Tags: sunrise" \
+            -H "Priority: high" \
             -d "Morning brief ready: https://mikeyopp2.github.io/morningbrief/ · $DAY" \
             "https://ntfy.sh/$NTFY_TOPIC"

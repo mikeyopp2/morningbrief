@@ -1,0 +1,32 @@
+name: Morning brief phone alert
+
+# Sends a phone notification through ntfy (https://ntfy.sh) each time a
+# new morning brief is published. The ntfy topic name is kept in the repo
+# secret NTFY_TOPIC so it isn't public; subscribe to that topic in the ntfy app.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "briefs/*-claude.html"
+  workflow_dispatch:
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send ntfy alert
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          if [ -z "$NTFY_TOPIC" ]; then
+            echo "NTFY_TOPIC secret is not set; skipping alert."
+            exit 0
+          fi
+          DAY=$(TZ=America/Toronto date '+%a %b %-d')
+          curl -fsS \
+            -H "Title: Morning brief ready" \
+            -H "Click: https://mikeyopp2.github.io/morningbrief/" \
+            -H "Tags: sunrise" \
+            -d "Morning brief ready: https://mikeyopp2.github.io/morningbrief/ · $DAY" \
+            "https://ntfy.sh/$NTFY_TOPIC"

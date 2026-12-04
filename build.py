@@ -4,10 +4,10 @@
 Usage: python3 build.py YYYY-MM-DD path/to/brief_fragment.html
 
 The fragment is the inner HTML of the brief (sections only, no <html>/<body>).
-Follows CONVENTIONS.md (Grok and Claude both publish):
-- writes Claude's brief to briefs/YYYY-MM-DD-claude.html (never touches -grok files)
-- index.html becomes a short landing page linking to today's Grok and Claude briefs
-- archive.html lists every brief file, labeled by source (Grok / Claude).
+Follows CONVENTIONS.md (Claude is the only publisher since Dec 2026; Grok was retired):
+- writes the brief to briefs/YYYY-MM-DD-claude.html
+- index.html shows today's brief in full, with a link to the archive
+- archive.html lists every brief file; old Grok briefs stay listed, labeled "Grok (old)".
 """
 import sys, re, datetime, pathlib, html
 from zoneinfo import ZoneInfo
@@ -57,7 +57,8 @@ def published_stamp():
 def nice(d):
     return d.strftime("%A, %B %-d, %Y")
 
-SOURCES = [("grok", "Grok version"), ("claude", "Claude version")]
+# Grok published until Dec 3, 2026; its old files stay in the archive but are never written again.
+SOURCES = [("claude", "Brief"), ("grok", "Grok (old)")]
 FNAME = re.compile(r"^(\d{4}-\d{2}-\d{2})(?:-(grok|claude))?$")
 
 def scan():
@@ -76,32 +77,27 @@ def main():
     frag = re.sub(r"(?is)</?(html|body|head)[^>]*>", "", frag)
     BRIEFS.mkdir(exist_ok=True)
     stamp = html.escape(published_stamp())
-    doc = page("Morning brief", nice(date) + " · Claude", frag, f"<footer>Published {stamp}</footer>")
+    doc = page("Morning brief", nice(date), frag, f"<footer>Published {stamp}</footer>")
     (BRIEFS / f"{date}-claude.html").write_text(doc.replace("{root}", "../"), encoding="utf-8")
 
     files = scan()
     today = max(files)
-    links = []
-    for src, label in SOURCES:
-        f = files[today].get(src)
-        links.append(f'<li><a href="briefs/{f}">{label}</a></li>' if f
-                     else f'<li>{label} — <i>not yet published</i></li>')
-    if "plain" in files[today]:
-        links.append(f'<li><a href="briefs/{files[today]["plain"]}">Earlier brief</a></li>')
-    landing = "<section><h2>Today's briefs</h2><ul class=\"archive\">\n" + "\n".join(links) + "\n</ul></section>"
-    idx = page("Morning brief", nice(today), landing, f"<footer>Updated {stamp}</footer>")
-    (ROOT / "index.html").write_text(idx.replace("{root}", ""), encoding="utf-8")
+    idx = today == date  # re-publishing an older day leaves today's front page alone
+    if idx:
+        front = page("Morning brief", nice(date), frag,
+                     f'<footer>Published {stamp} · <a href="archive.html">Past briefs</a></footer>')
+        (ROOT / "index.html").write_text(front.replace("{root}", ""), encoding="utf-8")
 
     rows = []
     for d in sorted(files, reverse=True):
-        parts = [f'<a href="briefs/{files[d][s]}">{lab.split()[0]}</a>' for s, lab in SOURCES if s in files[d]]
+        parts = [f'<a href="briefs/{files[d][s]}">{lab}</a>' for s, lab in SOURCES if s in files[d]]
         if "plain" in files[d]:
             parts.append(f'<a href="briefs/{files[d]["plain"]}">Brief</a>')
         rows.append(f"<li>{nice(d)} — " + " · ".join(parts) + "</li>")
     arch = page("Archive", "Past morning briefs", "<section><ul class=\"archive\">\n" + "\n".join(rows) + "\n</ul></section>",
                f"<footer>Last updated {stamp}</footer>")
     (ROOT / "archive.html").write_text(arch.replace("{root}", ""), encoding="utf-8")
-    print(f"published {date} (claude); index links: " + ", ".join(s for s, _ in SOURCES if s in files[today]) + f"; {len(files)} day(s) in archive")
+    print(f"published {date}; index.html " + ("shows this brief" if idx else f"left alone (newest day is {today})") + f"; {len(files)} day(s) in archive")
 
 if __name__ == "__main__":
     main()

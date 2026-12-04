@@ -1,29 +1,19 @@
-# Morning Brief Naming Conventions
+# Morning Brief Conventions
 
-Grok and Claude both publish daily briefs. They must not overwrite each other's files or the shared index.
+As of December 4, 2026, **Claude is the only publisher** of the morning brief. Mikey's Grok automation was retired (its last brief is 2026-12-03).
 
 ## Filenames
-- **Grok** always publishes to: `briefs/YYYY-MM-DD-grok.html`
-- **Claude** publishes to: `briefs/YYYY-MM-DD-claude.html` (preferred) or `briefs/YYYY-MM-DD.html`
+- Claude publishes each day's brief to `briefs/YYYY-MM-DD-claude.html`, using `build.py`.
+- Old `briefs/YYYY-MM-DD-grok.html` files are kept as history. Never edit, rename or delete them, and never write a new `-grok` file.
+- Old plain `briefs/YYYY-MM-DD.html` files (from before Nov 25, 2026) are also kept as history.
 
-## index.html (required behavior)
-`index.html` must be a **short landing page** that links to both versions for today. It must **not** contain the full brief content.
-
-Example structure (match the existing site CSS/style):
-- Header with today's date and "Morning brief"
-- Nav: Today | Archive
-- One section with links:
-  - Grok version → `briefs/YYYY-MM-DD-grok.html`
-  - Claude version → `briefs/YYYY-MM-DD-claude.html` (or the plain filename if that's what Claude uses)
-
-**Rules for both publishers:**
-- After writing your own brief file, update the corresponding link in `index.html` if needed.
-- **Never** replace the entire contents of `index.html` with your full brief.
-- If the other version does not exist yet, still leave the link (or note "not yet published").
-- Claude runs after Grok: please preserve the Grok link and only add/update your own link.
+## index.html
+`index.html` is the front page of the site. It shows **today's brief in full**, with the date at the top and links to Today and Archive.
+`build.py` rewrites it every time it publishes today's brief. Re-publishing an older day does not change it.
 
 ## archive.html
-List every brief file, labeled by source (Grok / Claude).
+Lists every day, newest first. Each day links to its brief ("Brief"), and days that also have an old Grok brief link to it as "Grok (old)".
 
-## Notes
-Grok's automation already follows this (publishes only the -grok file and writes the landing-page index.html).
+## Files Claude may change when publishing
+`briefs/<today>-claude.html`, `index.html`, `archive.html`, and `data/altzy_week.json` when the shul-times cache changes.
+Never touch `data/bayt_today.json`, `data/scores.json`, `scripts/` or `.github/` (they belong to the morning data GitHub Action).

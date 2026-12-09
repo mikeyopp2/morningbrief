@@ -17,3 +17,12 @@ Lists every day, newest first. Each day links to its brief ("Brief"), and days t
 ## Files Claude may change when publishing
 `briefs/<today>-claude.html`, `index.html`, `archive.html`, and `data/altzy_week.json` when the shul-times cache changes.
 Never touch `data/bayt_today.json`, `data/scores.json`, `scripts/` or `.github/` (they belong to the morning data GitHub Action).
+
+## Brief content rules (apply to the email and the website alike)
+These were asked for by Mikey after the brief's task prompt was written. Follow them every run, in the email HTML, the plain-text body and the website fragment, as if they were part of the prompt.
+
+### Weather: tomorrow and the next few days (added Dec 8, 2026)
+After today's weather details, use the same Environment Canada page (it has a 7-day forecast) to add:
+- `Tomorrow (<Weekday>): <conditions>, high <x>°C, low <y>°C`, plus chance and timing of rain/snow and any notable wind. On Fridays label it `Shabbat (Sat):`.
+- One short line `Next days:` with the two days after tomorrow, e.g. `Thu: snow, high −1 · Fri: sun and cloud, high 2`.
+If the multi-day forecast can't be fetched, write "Tomorrow's forecast unavailable" rather than guessing.

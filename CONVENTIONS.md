@@ -2,29 +2,25 @@
 
 As of December 4, 2026, **Claude is the only publisher** of the morning brief. Mikey's Grok automation was retired (its last brief is 2026-12-03).
 
-## Shul section: daily Pirkei Avot with a commentary line (added Dec 9, 2026)
-Mikey asked for this after the brief's task prompt was written. Follow it every run, in the email HTML, the plain-text body and the website fragment, as if it were part of the prompt.
+## Shul section: daily Rabbi Sacks quote and essay summary (added Dec 9, 2026; replaces the Pirkei Avot idea)
+Mikey asked for this after the brief's task prompt was written. Follow it every run, in the email HTML, the plain-text body and the website fragment, as if it were part of the prompt. Do NOT add Pirkei Avot.
 
-At the bottom of the first Shul section (Ayin L'Tzion), after the shul times, add one block with **one mishnah of Pirkei Avot** and **one or two sentences from a classic commentary** on it.
+At the bottom of the first Shul section (Ayin L'Tzion), after the shul times, add one block:
+1. **A quote** from one of Rabbi Jonathan Sacks' Covenant & Conversation essays on **this week's parsha** (the parsha read the coming Shabbat). Find the parsha on Hebcal, then the essays at `https://rabbisacks.org/covenant-conversation/<parsha>/` (spelled the site's way, e.g. `mikketz`, `vayigash`).
+2. **A short summary paragraph** (3-4 sentences) of the key points of that same essay: the question it starts from, what it shows from the parsha, and its conclusion.
 
-**Which mishnah:** one per brief day (Sun-Fri, Saturdays skipped), in order through all six chapters, then start again at 1:1. Thu Dec 10, 2026 is 1:1. Work it out with this, never by hand:
-```
-python3 -c "import datetime as d;L=[18,16,18,22,23,11];t=d.date.today();n=sum(1 for i in range((t-d.date(2026,12,10)).days) if (d.date(2026,12,10)+d.timedelta(i)).weekday()!=5)%108;c=0
-while n>=L[c]:n-=L[c];c+=1
-print(f'{c+1}:{n+1}')"
-```
-
-**Text:** copy it from Sefaria, never from memory:
-- Mishnah: `https://www.sefaria.org/api/v3/texts/Pirkei_Avot.<ch>.<m>?version=english`
-- Commentary: `https://www.sefaria.org/api/v3/texts/Bartenura_on_Pirkei_Avot.<ch>.<m>?version=english` (Bartenura). If Bartenura has no English for that mishnah, or it only restates the words, use `Rabbeinu_Yonah_on_Pirkei_Avot` instead.
-Quote the mishnah word for word (a long one can be trimmed with "..."). Take one or two sentences from the commentary word for word, leaving out bracketed editor notes and bold heading words. Say which commentator it is.
+Rules:
+- Copy the quote word for word from the essay page, never from memory. Write the summary only from the essay you actually read.
+- Use a different essay each day of the week. Check the briefs already published this week in `briefs/` so you don't repeat one. If the parsha has too few essays, use a different quote from one already used.
+- Link the essay title to its page.
+- If rabbisacks.org can't be reached, leave the block out rather than guessing.
 
 **Look (website/email HTML):**
 ```
-<p>📜 <b>Pirkei Avot 1:14</b><br><i>"If I am not for myself, who is for me? ..."</i> (Hillel)<br><span style="color:#666">Rabbeinu Yonah: "If I don't rebuke myself to be assiduous about the commandments, who is there to rebuke me and make me assiduous?"</span></p>
+<p>💡 <i>"To be a Jew is to be true to our faith while being a blessing to others regardless of their faith."</i><br>Rabbi Jonathan Sacks, <a href="https://rabbisacks.org/covenant-conversation/mikketz/the-universal-and-the-particular-2/">The Universal and the Particular</a> (Miketz)</p>
+<p style="color:#555">Summary paragraph here.</p>
 ```
-Plain text: `Pirkei Avot 1:14: "..." (Hillel). Rabbeinu Yonah: "..."`
-If Sefaria can't be reached, leave the block out rather than guessing.
+Plain text: `Rabbi Sacks (Miketz, "The Universal and the Particular"): "..."` then the summary on the next line.
 
 ## Filenames
 - Claude publishes each day's brief to `briefs/YYYY-MM-DD-claude.html`, using `build.py`.

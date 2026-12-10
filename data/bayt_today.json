@@ -1,22 +1,22 @@
 {
-  "fetched_at": "2026-12-09T19:58:23-05:00",
-  "today": "2026-12-09",
+  "fetched_at": "2026-12-10T05:56:52-05:00",
+  "today": "2026-12-10",
   "shabbos_date": "2026-12-12",
   "source": "https://www.bayt.ca/",
   "status": 200,
-  "today_date_shown": "2026-12-09",
+  "today_date_shown": "2026-12-10",
   "today_times": [
     {
       "label": "Shacharis",
-      "time": "6:27am"
+      "time": "6:29am"
     },
     {
       "label": "Shacharis",
-      "time": "6:45am"
+      "time": "6:30am"
     },
     {
       "label": "Shacharis",
-      "time": "7:30am"
+      "time": "7:15am"
     },
     {
       "label": "Shacharis",

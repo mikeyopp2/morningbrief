@@ -1,14 +1,14 @@
 {
-  "fetched_at": "2026-12-14T05:57:00-05:00",
-  "today": "2026-12-14",
+  "fetched_at": "2026-12-15T01:26:25-05:00",
+  "today": "2026-12-15",
   "shabbos_date": "2026-12-19",
   "source": "https://www.bayt.ca/",
   "status": 200,
-  "today_date_shown": "2026-12-14",
+  "today_date_shown": "2026-12-15",
   "today_times": [
     {
       "label": "Shacharis",
-      "time": "6:32am"
+      "time": "6:33am"
     },
     {
       "label": "Shacharis",

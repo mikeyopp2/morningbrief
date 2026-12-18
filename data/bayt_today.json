@@ -1,14 +1,14 @@
 {
-  "fetched_at": "2026-12-17T11:41:21-05:00",
-  "today": "2026-12-17",
+  "fetched_at": "2026-12-18T05:57:07-05:00",
+  "today": "2026-12-18",
   "shabbos_date": "2026-12-19",
   "source": "https://www.bayt.ca/",
   "status": 200,
-  "today_date_shown": "2026-12-17",
+  "today_date_shown": "2026-12-18",
   "today_times": [
     {
       "label": "Shacharis",
-      "time": "6:34am"
+      "time": "6:35am"
     },
     {
       "label": "Shacharis",
@@ -23,16 +23,12 @@
       "time": "8:30am"
     },
     {
+      "label": "Candle Lighting",
+      "time": "4:23pm"
+    },
+    {
       "label": "Mincha/Maariv",
       "time": "4:30pm"
-    },
-    {
-      "label": "Maariv",
-      "time": "9:00pm"
-    },
-    {
-      "label": "Maariv",
-      "time": "9:45pm"
     }
   ],
   "friday_night": [
@@ -81,6 +77,10 @@
     {
       "label": "Havdala",
       "time": "5:28pm"
+    },
+    {
+      "label": "Candle Lighting",
+      "time": "4:23pm"
     }
   ],
   "ok": true

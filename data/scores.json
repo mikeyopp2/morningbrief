@@ -1,134 +1,365 @@
 {
-  "fetched_at": "2026-12-18T11:21:58-05:00",
-  "today": "2026-12-18",
+  "fetched_at": "2026-12-20T05:57:13-05:00",
+  "today": "2026-12-20",
   "dates": [
-    "2026-12-17"
+    "2026-12-18",
+    "2026-12-19"
   ],
   "leagues": {
     "NHL": [
       {
-        "winner": "NJ",
-        "winner_score": 2,
+        "winner": "CHI",
+        "winner_score": 5,
+        "loser": "OTT",
+        "loser_score": 1,
+        "suffix": "",
+        "date": "2026-12-18",
+        "toronto": false,
+        "line": "CHI 5, OTT 1"
+      },
+      {
+        "winner": "NSH",
+        "winner_score": 5,
+        "loser": "NYR",
+        "loser_score": 1,
+        "suffix": "",
+        "date": "2026-12-18",
+        "toronto": false,
+        "line": "NSH 5, NYR 1"
+      },
+      {
+        "winner": "PHI",
+        "winner_score": 5,
+        "loser": "DET",
+        "loser_score": 2,
+        "suffix": "",
+        "date": "2026-12-18",
+        "toronto": false,
+        "line": "PHI 5, DET 2"
+      },
+      {
+        "winner": "PIT",
+        "winner_score": 5,
+        "loser": "SEA",
+        "loser_score": 4,
+        "suffix": "OT",
+        "date": "2026-12-18",
+        "toronto": false,
+        "line": "PIT 5, SEA 4 (OT)"
+      },
+      {
+        "winner": "BUF",
+        "winner_score": 4,
+        "loser": "MTL",
+        "loser_score": 3,
+        "suffix": "OT",
+        "date": "2026-12-18",
+        "toronto": false,
+        "line": "BUF 4, MTL 3 (OT)"
+      },
+      {
+        "winner": "MIN",
+        "winner_score": 3,
+        "loser": "ANA",
+        "loser_score": 2,
+        "suffix": "",
+        "date": "2026-12-18",
+        "toronto": false,
+        "line": "MIN 3, ANA 2"
+      },
+      {
+        "winner": "CAR",
+        "winner_score": 4,
+        "loser": "COL",
+        "loser_score": 3,
+        "suffix": "OT",
+        "date": "2026-12-18",
+        "toronto": false,
+        "line": "CAR 4, COL 3 (OT)"
+      },
+      {
+        "winner": "NYI",
+        "winner_score": 3,
+        "loser": "VGK",
+        "loser_score": 2,
+        "suffix": "OT",
+        "date": "2026-12-18",
+        "toronto": false,
+        "line": "NYI 3, VGK 2 (OT)"
+      },
+      {
+        "winner": "TB",
+        "winner_score": 5,
         "loser": "TOR",
         "loser_score": 1,
         "suffix": "",
-        "date": "2026-12-17",
+        "date": "2026-12-19",
         "toronto": true,
-        "line": "NJ 2, TOR 1"
+        "line": "TB 5, TOR 1"
+      },
+      {
+        "winner": "NJ",
+        "winner_score": 5,
+        "loser": "BOS",
+        "loser_score": 2,
+        "suffix": "",
+        "date": "2026-12-19",
+        "toronto": false,
+        "line": "NJ 5, BOS 2"
+      },
+      {
+        "winner": "FLA",
+        "winner_score": 4,
+        "loser": "CGY",
+        "loser_score": 1,
+        "suffix": "",
+        "date": "2026-12-19",
+        "toronto": false,
+        "line": "FLA 4, CGY 1"
+      },
+      {
+        "winner": "EDM",
+        "winner_score": 3,
+        "loser": "UTA",
+        "loser_score": 2,
+        "suffix": "OT",
+        "date": "2026-12-19",
+        "toronto": false,
+        "line": "EDM 3, UTA 2 (OT)"
       },
       {
         "winner": "STL",
         "winner_score": 5,
-        "loser": "BOS",
-        "loser_score": 3,
-        "suffix": "",
-        "date": "2026-12-17",
-        "toronto": false,
-        "line": "STL 5, BOS 3"
-      },
-      {
-        "winner": "TB",
-        "winner_score": 4,
-        "loser": "CGY",
-        "loser_score": 3,
-        "suffix": "OT",
-        "date": "2026-12-17",
-        "toronto": false,
-        "line": "TB 4, CGY 3 (OT)"
-      },
-      {
-        "winner": "LA",
-        "winner_score": 3,
-        "loser": "PIT",
-        "loser_score": 2,
-        "suffix": "OT",
-        "date": "2026-12-17",
-        "toronto": false,
-        "line": "LA 3, PIT 2 (OT)"
-      },
-      {
-        "winner": "DET",
-        "winner_score": 4,
         "loser": "WSH",
-        "loser_score": 1,
+        "loser_score": 2,
         "suffix": "",
-        "date": "2026-12-17",
+        "date": "2026-12-19",
         "toronto": false,
-        "line": "DET 4, WSH 1"
+        "line": "STL 5, WSH 2"
       },
       {
         "winner": "CBJ",
+        "winner_score": 6,
+        "loser": "LA",
+        "loser_score": 5,
+        "suffix": "SO",
+        "date": "2026-12-19",
+        "toronto": false,
+        "line": "CBJ 6, LA 5 (SO)"
+      },
+      {
+        "winner": "MTL",
         "winner_score": 4,
-        "loser": "SEA",
+        "loser": "MIN",
         "loser_score": 3,
         "suffix": "OT",
-        "date": "2026-12-17",
+        "date": "2026-12-19",
         "toronto": false,
-        "line": "CBJ 4, SEA 3 (OT)"
+        "line": "MTL 4, MIN 3 (OT)"
       },
       {
-        "winner": "EDM",
-        "winner_score": 5,
+        "winner": "WPG",
+        "winner_score": 4,
         "loser": "DAL",
+        "loser_score": 2,
+        "suffix": "",
+        "date": "2026-12-19",
+        "toronto": false,
+        "line": "WPG 4, DAL 2"
+      },
+      {
+        "winner": "SJ",
+        "winner_score": 2,
+        "loser": "VAN",
         "loser_score": 1,
         "suffix": "",
-        "date": "2026-12-17",
+        "date": "2026-12-19",
         "toronto": false,
-        "line": "EDM 5, DAL 1"
-      },
-      {
-        "winner": "UTA",
-        "winner_score": 1,
-        "loser": "CAR",
-        "loser_score": 0,
-        "suffix": "",
-        "date": "2026-12-17",
-        "toronto": false,
-        "line": "UTA 1, CAR 0"
+        "line": "SJ 2, VAN 1"
       }
     ],
     "NBA": [
       {
-        "winner": "POR",
-        "winner_score": 108,
-        "loser": "IND",
-        "loser_score": 100,
+        "winner": "TOR",
+        "winner_score": 115,
+        "loser": "GS",
+        "loser_score": 112,
         "suffix": "",
-        "date": "2026-12-17",
-        "toronto": false,
-        "line": "POR 108, IND 100"
+        "date": "2026-12-18",
+        "toronto": true,
+        "line": "TOR 115, GS 112"
       },
       {
-        "winner": "PHI",
-        "winner_score": 111,
-        "loser": "DAL",
-        "loser_score": 108,
+        "winner": "CHA",
+        "winner_score": 121,
+        "loser": "OKC",
+        "loser_score": 109,
         "suffix": "",
-        "date": "2026-12-17",
+        "date": "2026-12-18",
         "toronto": false,
-        "line": "PHI 111, DAL 108"
+        "line": "CHA 121, OKC 109"
+      },
+      {
+        "winner": "WSH",
+        "winner_score": 108,
+        "loser": "NY",
+        "loser_score": 105,
+        "suffix": "",
+        "date": "2026-12-18",
+        "toronto": false,
+        "line": "WSH 108, NY 105"
+      },
+      {
+        "winner": "BOS",
+        "winner_score": 144,
+        "loser": "UTAH",
+        "loser_score": 129,
+        "suffix": "",
+        "date": "2026-12-18",
+        "toronto": false,
+        "line": "BOS 144, UTAH 129"
+      },
+      {
+        "winner": "ORL",
+        "winner_score": 101,
+        "loser": "BKN",
+        "loser_score": 97,
+        "suffix": "",
+        "date": "2026-12-18",
+        "toronto": false,
+        "line": "ORL 101, BKN 97"
+      },
+      {
+        "winner": "DET",
+        "winner_score": 118,
+        "loser": "CLE",
+        "loser_score": 109,
+        "suffix": "",
+        "date": "2026-12-18",
+        "toronto": false,
+        "line": "DET 118, CLE 109"
+      },
+      {
+        "winner": "MIA",
+        "winner_score": 117,
+        "loser": "LAC",
+        "loser_score": 106,
+        "suffix": "",
+        "date": "2026-12-18",
+        "toronto": false,
+        "line": "MIA 117, LAC 106"
+      },
+      {
+        "winner": "HOU",
+        "winner_score": 131,
+        "loser": "MEM",
+        "loser_score": 104,
+        "suffix": "",
+        "date": "2026-12-18",
+        "toronto": false,
+        "line": "HOU 131, MEM 104"
+      },
+      {
+        "winner": "PHX",
+        "winner_score": 119,
+        "loser": "MIL",
+        "loser_score": 113,
+        "suffix": "",
+        "date": "2026-12-18",
+        "toronto": false,
+        "line": "PHX 119, MIL 113"
+      },
+      {
+        "winner": "LAL",
+        "winner_score": 131,
+        "loser": "MIN",
+        "loser_score": 116,
+        "suffix": "",
+        "date": "2026-12-18",
+        "toronto": false,
+        "line": "LAL 131, MIN 116"
+      },
+      {
+        "winner": "SAC",
+        "winner_score": 123,
+        "loser": "NO",
+        "loser_score": 112,
+        "suffix": "",
+        "date": "2026-12-18",
+        "toronto": false,
+        "line": "SAC 123, NO 112"
+      },
+      {
+        "winner": "CHI",
+        "winner_score": 111,
+        "loser": "SA",
+        "loser_score": 107,
+        "suffix": "",
+        "date": "2026-12-18",
+        "toronto": false,
+        "line": "CHI 111, SA 107"
+      },
+      {
+        "winner": "POR",
+        "winner_score": 119,
+        "loser": "CHA",
+        "loser_score": 108,
+        "suffix": "OT",
+        "date": "2026-12-19",
+        "toronto": false,
+        "line": "POR 119, CHA 108 (OT)"
       },
       {
         "winner": "ATL",
-        "winner_score": 122,
-        "loser": "DEN",
-        "loser_score": 115,
+        "winner_score": 99,
+        "loser": "ORL",
+        "loser_score": 91,
         "suffix": "",
-        "date": "2026-12-17",
+        "date": "2026-12-19",
         "toronto": false,
-        "line": "ATL 122, DEN 115"
+        "line": "ATL 99, ORL 91"
+      },
+      {
+        "winner": "DAL",
+        "winner_score": 128,
+        "loser": "CHI",
+        "loser_score": 107,
+        "suffix": "",
+        "date": "2026-12-19",
+        "toronto": false,
+        "line": "DAL 128, CHI 107"
+      },
+      {
+        "winner": "LAL",
+        "winner_score": 114,
+        "loser": "DEN",
+        "loser_score": 106,
+        "suffix": "",
+        "date": "2026-12-19",
+        "toronto": false,
+        "line": "LAL 114, DEN 106"
       }
     ],
     "NFL": [
       {
-        "winner": "SF",
-        "winner_score": 31,
-        "loser": "LAC",
-        "loser_score": 21,
+        "winner": "SEA",
+        "winner_score": 25,
+        "loser": "PHI",
+        "loser_score": 17,
         "suffix": "",
-        "date": "2026-12-17",
+        "date": "2026-12-19",
         "toronto": false,
-        "line": "SF 31, LAC 21"
+        "line": "SEA 25, PHI 17"
+      },
+      {
+        "winner": "BUF",
+        "winner_score": 34,
+        "loser": "CHI",
+        "loser_score": 28,
+        "suffix": "",
+        "date": "2026-12-19",
+        "toronto": false,
+        "line": "BUF 34, CHI 28"
       }
     ],
     "MLB": []

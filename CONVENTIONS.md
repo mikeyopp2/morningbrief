@@ -41,6 +41,13 @@ Never touch `data/bayt_today.json`, `data/scores.json`, `scripts/` or `.github/`
 ## Brief content rules (apply to the email and the website alike)
 These were asked for by Mikey after the brief's task prompt was written. Follow them every run, in the email HTML, the plain-text body and the website fragment, as if they were part of the prompt.
 
+### Shul: earliest tallis and tefillin (added Dec 21, 2026)
+In the first Shul section (Ayin L'Tzion), directly under today's shul times and above the Rabbi Sacks block, add today's earliest time for tallis and tefillin (misheyakir, sun 11° below the horizon, Thornhill). Get it by running `python3 zmanim.py YYYY-MM-DD` from the repo, and copy the line it prints. Don't take the time from a website, since sites use other angles, and don't change the 11°.
+- HTML: `<p><b>Earliest tallis and tefillin:</b> 6:46am (11°)</p>`. Plain text: the printed line as is.
+- On Yom Tov label it `Earliest tallis (no tefillin today):` with the same time. On Tisha B'Av leave the line out (tallis and tefillin are worn at Mincha).
+- On Fridays show Friday's time only.
+- If the script fails, leave the line out rather than guessing, and say so in the run's final summary.
+
 ### Weather: tomorrow and the next few days (added Dec 8, 2026)
 After today's weather details, use the same Environment Canada page (it has a 7-day forecast) to add:
 - `Tomorrow (<Weekday>): <conditions>, high <x>°C, low <y>°C`, plus chance and timing of rain/snow and any notable wind. On Fridays label it `Shabbat (Sat):`.

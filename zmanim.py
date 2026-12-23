@@ -3,7 +3,7 @@
 
 Usage: python3 zmanim.py [YYYY-MM-DD]     (default: today in Toronto)
 
-Misheyakir is the moment before sunrise when the sun is 11 degrees below the
+Misheyakir is the moment before sunrise when the sun is 12 degrees below the
 horizon (Mikey's choice; other opinions use other angles). The time is rounded
 UP to the next minute so the brief never shows a time that is too early.
 Uses the NOAA solar equations, so it needs no internet access.
@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 
 LAT, LON = 43.81, -79.45  # Thornhill
 TZ = ZoneInfo("America/Toronto")
-DEGREES_BELOW = 11.0
+DEGREES_BELOW = 12.0
 
 
 def sun_altitude(t):
@@ -56,4 +56,4 @@ if __name__ == "__main__":
     day = (datetime.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1
            else datetime.datetime.now(TZ).date())
     t = morning_time(day, DEGREES_BELOW)
-    print(f"Earliest tallis and tefillin: {t:%-I:%M}{t:%p}".replace("AM", "am") + " (11°)")
+    print(f"Earliest tallis and tefillin: {t:%-I:%M}{t:%p}".replace("AM", "am") + " (12°)")

@@ -1,164 +1,24 @@
 {
-  "fetched_at": "2026-12-24T12:20:31-05:00",
-  "today": "2026-12-24",
+  "fetched_at": "2026-12-25T05:57:09-05:00",
+  "today": "2026-12-25",
   "dates": [
-    "2026-12-23"
+    "2026-12-24"
   ],
   "leagues": {
     "NHL": [],
-    "NBA": [
-      {
-        "winner": "MEM",
-        "winner_score": 141,
-        "loser": "TOR",
-        "loser_score": 104,
-        "suffix": "",
-        "date": "2026-12-23",
-        "toronto": true,
-        "line": "MEM 141, TOR 104"
-      },
-      {
-        "winner": "ATL",
-        "winner_score": 129,
-        "loser": "DET",
-        "loser_score": 102,
-        "suffix": "",
-        "date": "2026-12-23",
-        "toronto": false,
-        "line": "ATL 129, DET 102"
-      },
-      {
-        "winner": "CHA",
-        "winner_score": 129,
-        "loser": "ORL",
-        "loser_score": 114,
-        "suffix": "",
-        "date": "2026-12-23",
-        "toronto": false,
-        "line": "CHA 129, ORL 114"
-      },
-      {
-        "winner": "CLE",
-        "winner_score": 125,
-        "loser": "WSH",
-        "loser_score": 112,
-        "suffix": "",
-        "date": "2026-12-23",
-        "toronto": false,
-        "line": "CLE 125, WSH 112"
-      },
-      {
-        "winner": "BOS",
-        "winner_score": 107,
-        "loser": "POR",
-        "loser_score": 104,
-        "suffix": "OT",
-        "date": "2026-12-23",
-        "toronto": false,
-        "line": "BOS 107, POR 104 (OT)"
-      },
-      {
-        "winner": "SA",
-        "winner_score": 94,
-        "loser": "BKN",
-        "loser_score": 90,
-        "suffix": "",
-        "date": "2026-12-23",
-        "toronto": false,
-        "line": "SA 94, BKN 90"
-      },
-      {
-        "winner": "CHI",
-        "winner_score": 143,
-        "loser": "MIA",
-        "loser_score": 110,
-        "suffix": "",
-        "date": "2026-12-23",
-        "toronto": false,
-        "line": "CHI 143, MIA 110"
-      },
-      {
-        "winner": "UTAH",
-        "winner_score": 127,
-        "loser": "NY",
-        "loser_score": 114,
-        "suffix": "",
-        "date": "2026-12-23",
-        "toronto": false,
-        "line": "UTAH 127, NY 114"
-      },
+    "NBA": [],
+    "NFL": [
       {
         "winner": "HOU",
-        "winner_score": 124,
+        "winner_score": 17,
         "loser": "PHI",
-        "loser_score": 97,
+        "loser_score": 13,
         "suffix": "",
-        "date": "2026-12-23",
+        "date": "2026-12-24",
         "toronto": false,
-        "line": "HOU 124, PHI 97"
-      },
-      {
-        "winner": "MIN",
-        "winner_score": 104,
-        "loser": "MIL",
-        "loser_score": 96,
-        "suffix": "",
-        "date": "2026-12-23",
-        "toronto": false,
-        "line": "MIN 104, MIL 96"
-      },
-      {
-        "winner": "OKC",
-        "winner_score": 108,
-        "loser": "NO",
-        "loser_score": 98,
-        "suffix": "",
-        "date": "2026-12-23",
-        "toronto": false,
-        "line": "OKC 108, NO 98"
-      },
-      {
-        "winner": "IND",
-        "winner_score": 111,
-        "loser": "PHX",
-        "loser_score": 82,
-        "suffix": "",
-        "date": "2026-12-23",
-        "toronto": false,
-        "line": "IND 111, PHX 82"
-      },
-      {
-        "winner": "DEN",
-        "winner_score": 132,
-        "loser": "LAL",
-        "loser_score": 110,
-        "suffix": "",
-        "date": "2026-12-23",
-        "toronto": false,
-        "line": "DEN 132, LAL 110"
-      },
-      {
-        "winner": "DAL",
-        "winner_score": 117,
-        "loser": "SAC",
-        "loser_score": 111,
-        "suffix": "",
-        "date": "2026-12-23",
-        "toronto": false,
-        "line": "DAL 117, SAC 111"
-      },
-      {
-        "winner": "LAC",
-        "winner_score": 114,
-        "loser": "GS",
-        "loser_score": 109,
-        "suffix": "",
-        "date": "2026-12-23",
-        "toronto": false,
-        "line": "LAC 114, GS 109"
+        "line": "HOU 17, PHI 13"
       }
     ],
-    "NFL": [],
     "MLB": []
   },
   "errors": {},

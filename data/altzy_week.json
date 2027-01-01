@@ -1,12 +1,12 @@
 {
- "bulletin_date": "2026-12-24",
- "parsha": "Vayechi",
- "week_start": "2026-12-27",
- "week_end": "2027-01-02",
- "shacharit": {"Sun":"8:00am","Mon":"8:00am","Tue":"6:40am","Wed":"6:40am","Thu":"6:30am","Fri":"8:00am"},
+ "bulletin_date": "2026-12-31",
+ "parsha": "Shemot",
+ "week_start": "2027-01-03",
+ "week_end": "2027-01-09",
+ "shacharit": {"Sun":"8:00am","Mon":"6:30am","Tue":"6:40am","Wed":"6:40am","Thu":"6:30am","Fri":"6:40am"},
  "mincha_maariv": {"Sun-Thu":"4:40pm"},
- "friday": {"date":"2026-12-25","candle_lighting":"4:27pm","mincha_kabbalat_shabbat":"4:30pm"},
- "shabbat": {"date":"2026-12-26","shacharit":"9:00am","mincha":"4:25pm","maariv":"5:29pm","havdala":"5:32pm"},
+ "friday": {"date":"2027-01-01","candle_lighting":"4:32pm","mincha_kabbalat_shabbat":"4:35pm"},
+ "shabbat": {"date":"2027-01-02","shacharit":"9:00am","mincha":"4:30pm","maariv":"5:34pm","havdala":"5:37pm"},
  "notes_by_date": {},
- "updated_at": "2026-12-25T06:00:00-05:00"
+ "updated_at": "2027-01-01T06:02:00-05:00"
 }
